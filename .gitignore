@@ -1,0 +1,31 @@
+/*
+!/.gitignore
+!/README.md
+!/.codex-build/
+/.codex-build/*
+!/.codex-build/countries.geojson
+!/.codex-build/nasa-original.jpg
+!/.codex-build/world-atlas/
+/.codex-build/world-atlas/*
+!/.codex-build/world-atlas/*.js
+!/.codex-build/world-atlas/*.mjs
+!/.codex-build/world-atlas/*.json
+!/.codex-build/world-atlas/*.jpg
+!/.codex-build/world-atlas/*.css
+!/.codex-build/world-atlas/*.html
+!/.codex-build/world-atlas/build.py
+!/.codex-build/world-atlas/derive-field.py
+!/.codex-build/world-atlas/extract-delta-wells.py
+!/.codex-build/world-atlas/extend-*.py
+!/.codex-build/world-atlas/ganges-appendix.xlsx
+!/.codex-build/world-atlas/daqing.png
+!/.codex-build/world-atlas/moragot.png
+!/.codex-build/world-atlas/nile-section.png
+!/.codex-build/world-atlas/ganges-map.png
+!/.codex-build/world-atlas/ganges-fig.png
+!/Приложение/
+/Приложение/*
+!/Приложение/Мировой атлас/
+/Приложение/Мировой атлас/*
+!/Приложение/Мировой атлас/Каталог палеорусел.json
+!/Приложение/Мировой атлас/Палеорусла Земли.html

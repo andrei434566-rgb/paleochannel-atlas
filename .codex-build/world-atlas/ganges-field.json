@@ -1,0 +1,813 @@
+{
+  "article": "https://doi.org/10.1038/s41467-024-47786-4",
+  "supplement": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-47786-4/MediaObjects/41467_2024_47786_MOESM4_ESM.xlsx",
+  "figure": "https://www.nature.com/articles/s41467-024-47786-4/figures/2",
+  "sourceLabel": "Chamberlain и др., 2024, Nature Communications 15, 4975",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "profileMethod": "Ручная оцифровка нижних контуров панели 2c. Масштаб 500 м / 180 px по горизонтали и 10 м / 85 px по вертикали. Ноль глубины взят по верхней линии панели. Это локальная система координат опубликованного сравнения.",
+  "profiles": [
+    {
+      "id": "ganges",
+      "label": "Палеорусло Ганга",
+      "color": "#78c8b1",
+      "publishedAreaM2": 17700,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          58.3,
+          0.12
+        ],
+        [
+          138.9,
+          0.59
+        ],
+        [
+          225.0,
+          1.18
+        ],
+        [
+          325.0,
+          1.88
+        ],
+        [
+          408.3,
+          2.35
+        ],
+        [
+          458.3,
+          2.82
+        ],
+        [
+          547.2,
+          3.65
+        ],
+        [
+          644.4,
+          4.94
+        ],
+        [
+          752.8,
+          5.29
+        ],
+        [
+          880.6,
+          5.76
+        ],
+        [
+          966.7,
+          6.12
+        ],
+        [
+          1044.4,
+          6.59
+        ],
+        [
+          1075.0,
+          7.88
+        ],
+        [
+          1105.6,
+          9.53
+        ],
+        [
+          1133.3,
+          11.65
+        ],
+        [
+          1163.9,
+          14.59
+        ],
+        [
+          1191.7,
+          17.53
+        ],
+        [
+          1213.9,
+          19.18
+        ],
+        [
+          1244.4,
+          20.12
+        ],
+        [
+          1294.4,
+          21.53
+        ],
+        [
+          1341.7,
+          22.59
+        ],
+        [
+          1375.0,
+          23.41
+        ],
+        [
+          1416.7,
+          23.65
+        ],
+        [
+          1502.8,
+          23.76
+        ],
+        [
+          1608.3,
+          23.76
+        ],
+        [
+          1663.9,
+          23.53
+        ],
+        [
+          1697.2,
+          22.35
+        ],
+        [
+          1752.8,
+          20.12
+        ],
+        [
+          1766.7,
+          17.88
+        ],
+        [
+          1786.1,
+          15.29
+        ],
+        [
+          1802.8,
+          7.53
+        ],
+        [
+          1813.9,
+          3.29
+        ],
+        [
+          1841.7,
+          1.65
+        ],
+        [
+          1883.3,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "modern",
+      "label": "Современный Ганг",
+      "color": "#ebae6f",
+      "publishedAreaM2": 16700,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          5.6,
+          1.88
+        ],
+        [
+          94.4,
+          1.88
+        ],
+        [
+          188.9,
+          1.65
+        ],
+        [
+          213.9,
+          3.41
+        ],
+        [
+          263.9,
+          1.53
+        ],
+        [
+          297.2,
+          2.71
+        ],
+        [
+          327.8,
+          6.12
+        ],
+        [
+          375.0,
+          8.12
+        ],
+        [
+          427.8,
+          6.47
+        ],
+        [
+          452.8,
+          6.47
+        ],
+        [
+          469.4,
+          7.06
+        ],
+        [
+          505.6,
+          8.94
+        ],
+        [
+          550.0,
+          9.06
+        ],
+        [
+          591.7,
+          9.53
+        ],
+        [
+          652.8,
+          11.41
+        ],
+        [
+          733.3,
+          13.41
+        ],
+        [
+          780.6,
+          14.12
+        ],
+        [
+          819.4,
+          13.76
+        ],
+        [
+          872.2,
+          14.35
+        ],
+        [
+          911.1,
+          14.35
+        ],
+        [
+          966.7,
+          17.65
+        ],
+        [
+          1027.8,
+          15.53
+        ],
+        [
+          1063.9,
+          14.59
+        ],
+        [
+          1105.6,
+          14.12
+        ],
+        [
+          1158.3,
+          14.0
+        ],
+        [
+          1216.7,
+          12.47
+        ],
+        [
+          1302.8,
+          11.76
+        ],
+        [
+          1377.8,
+          11.18
+        ],
+        [
+          1430.6,
+          10.71
+        ],
+        [
+          1505.6,
+          11.41
+        ],
+        [
+          1561.1,
+          10.35
+        ],
+        [
+          1627.8,
+          10.0
+        ],
+        [
+          1663.9,
+          8.35
+        ],
+        [
+          1705.6,
+          7.18
+        ],
+        [
+          1727.8,
+          6.94
+        ],
+        [
+          1763.9,
+          8.94
+        ],
+        [
+          1788.9,
+          6.35
+        ],
+        [
+          1830.6,
+          4.47
+        ],
+        [
+          1880.6,
+          2.47
+        ],
+        [
+          1886.1,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "gorai",
+      "label": "Рукав Гораи",
+      "color": "#b2abec",
+      "publishedAreaM2": 3200,
+      "points": [
+        [
+          1161.1,
+          0.0
+        ],
+        [
+          1169.4,
+          1.65
+        ],
+        [
+          1197.2,
+          1.76
+        ],
+        [
+          1233.3,
+          2.47
+        ],
+        [
+          1261.1,
+          2.12
+        ],
+        [
+          1277.8,
+          2.71
+        ],
+        [
+          1319.4,
+          3.18
+        ],
+        [
+          1338.9,
+          6.24
+        ],
+        [
+          1358.3,
+          4.94
+        ],
+        [
+          1366.7,
+          5.76
+        ],
+        [
+          1386.1,
+          3.76
+        ],
+        [
+          1397.2,
+          5.29
+        ],
+        [
+          1413.9,
+          7.88
+        ],
+        [
+          1425.0,
+          10.0
+        ],
+        [
+          1433.3,
+          8.71
+        ],
+        [
+          1447.2,
+          8.24
+        ],
+        [
+          1477.8,
+          9.06
+        ],
+        [
+          1505.6,
+          13.06
+        ],
+        [
+          1522.2,
+          13.53
+        ],
+        [
+          1544.4,
+          13.18
+        ],
+        [
+          1566.7,
+          9.53
+        ],
+        [
+          1580.6,
+          6.59
+        ],
+        [
+          1591.7,
+          6.35
+        ],
+        [
+          1602.8,
+          6.94
+        ],
+        [
+          1641.7,
+          6.47
+        ],
+        [
+          1647.2,
+          5.29
+        ],
+        [
+          1666.7,
+          3.29
+        ],
+        [
+          1697.2,
+          3.29
+        ],
+        [
+          1702.8,
+          2.12
+        ],
+        [
+          1725.0,
+          0.94
+        ],
+        [
+          1730.6,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "boreholes": [
+    {
+      "id": "601893.029",
+      "site": "ramdia",
+      "kind": "Borehole, hand-drilled",
+      "latitude": 23.180806,
+      "longitude": 89.884603,
+      "depthM": 2,
+      "elevationText": "5a",
+      "setting": "Paleochannel bar, in farmfield (Gorai)",
+      "date": "2018-03-16",
+      "samples": [
+        {
+          "code": "RD III-1",
+          "ncl": "NCL-7418053",
+          "depthBelowSurfaceM": "1.05-1.15",
+          "description": "paleochannel bar sand",
+          "nearBorehole": false,
+          "medianGrainSizeUm": 123,
+          "ageKa": 2.62,
+          "sigmaKa": 0.16
+        },
+        {
+          "code": "RD III-2",
+          "ncl": "NCL-7418052",
+          "depthBelowSurfaceM": "0.63-0.68",
+          "description": "agricultural sandy soil, likely bioturbated",
+          "nearBorehole": false,
+          "medianGrainSizeUm": 17,
+          "ageKa": 1.33,
+          "sigmaKa": 0.07
+        }
+      ]
+    },
+    {
+      "id": "601893.011",
+      "site": "pond",
+      "kind": "Exposure + borehole, hand drilled",
+      "latitude": 23.44849,
+      "longitude": 89.373983,
+      "depthM": 4.5,
+      "elevationText": "6.0a",
+      "setting": "Seismite pond",
+      "date": "2018-03-10",
+      "samples": [
+        {
+          "code": "MA I-1",
+          "ncl": "NCL-7418038",
+          "depthBelowSurfaceM": "4.00-4.15",
+          "description": "sand below pond",
+          "nearBorehole": false,
+          "medianGrainSizeUm": 167,
+          "ageKa": 8.59,
+          "sigmaKa": 0.51
+        },
+        {
+          "code": "MA I-2",
+          "ncl": "NCL-7418037",
+          "depthBelowSurfaceM": "3.37-3.52",
+          "description": "mud below pond",
+          "nearBorehole": false,
+          "medianGrainSizeUm": 5,
+          "ageKa": 2.63,
+          "sigmaKa": 0.15
+        },
+        {
+          "code": "MA I-3",
+          "ncl": "NCL-7418034",
+          "depthBelowSurfaceM": "0.80-0.85",
+          "description": "intruded pond-wall mud",
+          "nearBorehole": false,
+          "medianGrainSizeUm": 23,
+          "ageKa": 2.49,
+          "sigmaKa": 0.1
+        },
+        {
+          "code": "MA I-4",
+          "ncl": "NCL-7418033",
+          "depthBelowSurfaceM": "0.40-0.45",
+          "description": "intruded pond-wall muddy soil",
+          "nearBorehole": false,
+          "medianGrainSizeUm": 10,
+          "ageKa": 2.19,
+          "sigmaKa": 0.12
+        },
+        {
+          "code": "MA II-1",
+          "ncl": "NCL-7418035",
+          "depthBelowSurfaceM": "1.00-1.05",
+          "description": "intruded pond-wall mud",
+          "nearBorehole": true,
+          "medianGrainSizeUm": 47,
+          "ageKa": 2.58,
+          "sigmaKa": 0.15
+        },
+        {
+          "code": "MA III-1",
+          "ncl": "NCL-7418036",
+          "depthBelowSurfaceM": "2.30-2.35",
+          "description": "seismite sand dike",
+          "nearBorehole": true,
+          "medianGrainSizeUm": 177,
+          "ageKa": 4.85,
+          "sigmaKa": 0.31
+        }
+      ]
+    },
+    {
+      "id": "601893.009",
+      "site": "channel",
+      "kind": "Borehole, hand-drilled",
+      "latitude": 23.44477,
+      "longitude": 89.330933,
+      "depthM": 5.5,
+      "elevationText": "8.5b",
+      "setting": "Paleochannel point bar",
+      "date": "2018-03-09",
+      "samples": [
+        {
+          "code": "MA IV-1",
+          "ncl": "NCL-7418040",
+          "depthBelowSurfaceM": "4.60-4.70",
+          "description": "paleochannel pointbar sand",
+          "nearBorehole": false,
+          "medianGrainSizeUm": 168,
+          "ageKa": null,
+          "sigmaKa": null
+        },
+        {
+          "code": "MA IV-2",
+          "ncl": "NCL-7418039",
+          "depthBelowSurfaceM": "2.97-3.12",
+          "description": "paleochannel pointbar sand",
+          "nearBorehole": false,
+          "medianGrainSizeUm": 133,
+          "ageKa": 2.61,
+          "sigmaKa": 0.15
+        }
+      ]
+    },
+    {
+      "id": "601893.010",
+      "site": "channel",
+      "kind": "Borehole, hand-drilled",
+      "latitude": 23.43941,
+      "longitude": 89.324705,
+      "depthM": 1,
+      "elevationText": "7.4c",
+      "setting": "Paleochannel",
+      "date": "2018-03-09",
+      "samples": []
+    },
+    {
+      "id": "601893.012",
+      "site": "channel",
+      "kind": "Borehole, hand-drilled",
+      "latitude": 23.442181,
+      "longitude": 89.32537,
+      "depthM": 0.6,
+      "elevationText": "9.0a",
+      "setting": "Paleochannel",
+      "date": "2018-03-11",
+      "samples": []
+    },
+    {
+      "id": "601893.013",
+      "site": "channel",
+      "kind": "Borehole, hand-drilled",
+      "latitude": 23.44174,
+      "longitude": 89.325284,
+      "depthM": 0.6,
+      "elevationText": "8.9c",
+      "setting": "Paleochannel",
+      "date": "2018-03-11",
+      "samples": []
+    },
+    {
+      "id": "601893.014",
+      "site": "channel",
+      "kind": "Borehole, hand-drilled",
+      "latitude": 23.441257,
+      "longitude": 89.324982,
+      "depthM": 1,
+      "elevationText": "8.7c",
+      "setting": "Paleochannel",
+      "date": "2018-03-11",
+      "samples": []
+    },
+    {
+      "id": "601893.015",
+      "site": "channel",
+      "kind": "Borehole, hand-drilled",
+      "latitude": 23.440243,
+      "longitude": 89.32512,
+      "depthM": 1,
+      "elevationText": "7.8c",
+      "setting": "Paleochannel",
+      "date": "2018-03-11",
+      "samples": []
+    },
+    {
+      "id": "601893.016",
+      "site": "channel",
+      "kind": "Borehole, hand-drilled",
+      "latitude": 23.438427,
+      "longitude": 89.324609,
+      "depthM": 1,
+      "elevationText": "7.0c",
+      "setting": "Paleochannel",
+      "date": "2018-03-11",
+      "samples": []
+    },
+    {
+      "id": "601893.017",
+      "site": "channel",
+      "kind": "Borehole, hand-drilled",
+      "latitude": 23.437271,
+      "longitude": 89.324677,
+      "depthM": 2.3,
+      "elevationText": "6.5c",
+      "setting": "Paleochannel",
+      "date": "2018-03-11",
+      "samples": [
+        {
+          "code": "MA V-1",
+          "ncl": "NCL-7418042",
+          "depthBelowSurfaceM": "2.05-2.15",
+          "description": "paleochannel fill sand",
+          "nearBorehole": false,
+          "medianGrainSizeUm": 88,
+          "ageKa": 2.62,
+          "sigmaKa": 0.15
+        },
+        {
+          "code": "MA V-2",
+          "ncl": "NCL-7418041",
+          "depthBelowSurfaceM": "1.37-1.52",
+          "description": "paleochannel fill mud",
+          "nearBorehole": false,
+          "medianGrainSizeUm": 21,
+          "ageKa": 2.48,
+          "sigmaKa": 0.14
+        }
+      ]
+    },
+    {
+      "id": "601893.018",
+      "site": "channel",
+      "kind": "Borehole, hand-drilled",
+      "latitude": 23.4348,
+      "longitude": 89.323861,
+      "depthM": 3.8,
+      "elevationText": "6.5c",
+      "setting": "Paleochannel",
+      "date": "2018-03-11",
+      "samples": []
+    },
+    {
+      "id": "601893.019",
+      "site": "channel",
+      "kind": "Borehole, hand-drilled",
+      "latitude": 23.432107,
+      "longitude": 89.322874,
+      "depthM": 4.4,
+      "elevationText": "6.1c",
+      "setting": "Paleochannel",
+      "date": "2018-03-11",
+      "samples": []
+    },
+    {
+      "id": "601893.022",
+      "site": "channel",
+      "kind": "Borehole, hand-drilled",
+      "latitude": 23.427616,
+      "longitude": 89.320732,
+      "depthM": 5.8,
+      "elevationText": "9.0a",
+      "setting": "Paleochannel outer bank",
+      "date": "2018-03-13",
+      "samples": []
+    },
+    {
+      "id": "601993.005",
+      "site": "pond",
+      "kind": "Borehole, hand-drilled",
+      "latitude": 23.448611,
+      "longitude": 89.373751,
+      "depthM": 5,
+      "elevationText": "6.0a",
+      "setting": "Seismite pond",
+      "date": "2019-03-28",
+      "samples": [
+        {
+          "code": "MA VI-1",
+          "ncl": "NCL-7719136",
+          "depthBelowSurfaceM": "4.60-4.75",
+          "description": "sand below pond",
+          "nearBorehole": false,
+          "medianGrainSizeUm": 282,
+          "ageKa": 8.0,
+          "sigmaKa": 0.48
+        },
+        {
+          "code": "MA VI-2",
+          "ncl": "NCL-7719137",
+          "depthBelowSurfaceM": "4.5-4.65",
+          "description": "sand below pond",
+          "nearBorehole": false,
+          "medianGrainSizeUm": 303,
+          "ageKa": 9.85,
+          "sigmaKa": 2.08
+        }
+      ]
+    },
+    {
+      "id": "BNGMGS1",
+      "site": "channel",
+      "kind": "Tube-well core",
+      "latitude": 23.432379,
+      "longitude": 89.317263,
+      "depthM": 67,
+      "elevationText": "5.9a,c",
+      "setting": "Paleochannel thalweg",
+      "date": "2021-11-28",
+      "samples": []
+    },
+    {
+      "id": "BNGMGS2",
+      "site": "channel",
+      "kind": "Tube-well core",
+      "latitude": 23.435828,
+      "longitude": 89.317532,
+      "depthM": 43,
+      "elevationText": "6.3a,c",
+      "setting": "Paleochannel",
+      "date": "2021-11-29",
+      "samples": []
+    },
+    {
+      "id": "BNGMGS3",
+      "site": "pond",
+      "kind": "Tube-well core",
+      "latitude": 23.448636,
+      "longitude": 89.373789,
+      "depthM": 91,
+      "elevationText": "6.0a",
+      "setting": "Seismite pond",
+      "date": "2022-06-04",
+      "samples": []
+    }
+  ]
+}

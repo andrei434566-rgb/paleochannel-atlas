@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Палеорусла Земли · исследовательский атлас</title>
+<style>
+/* STYLE */
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#atlas"><span class="brand-icon" aria-hidden="true">≈</span><span>Палеорусла Земли<small>Исследовательский атлас</small></span></a>
+    <nav class="nav" aria-label="Разделы атласа">
+      <a data-route="atlas" href="#atlas" aria-current="page">Атлас</a>
+      <a data-route="types" href="#types">Типы русел</a>
+      <a data-route="reservoir" href="#reservoir">Коллекторы</a>
+      <a data-route="expedition" href="#expedition">Экспедиция</a>
+      <a data-route="compare" href="#compare">Сравнение</a>
+      <a data-route="field" href="#field">Разрез Ганга</a>
+      <a data-route="method" href="#method">Методика</a>
+    </nav>
+    <button class="button export" id="download" type="button">Скачать каталог</button>
+  </div>
+</header>
+<main id="main">
+  <section data-page="atlas" aria-label="Атлас">
+    <header class="hero">
+      <img src="/* RIVER */" alt="">
+      <div class="hero-content">
+        <h1>Реки сквозь время</h1>
+        <p>Проследите древнее русло на карте, в разрезе и в 3D.</p>
+        <div class="hero-stats"><span><strong id="objects-total"></strong> в каталоге</span><span><strong>3,22</strong> млрд лет охвата</span></div>
+        <div class="hero-actions"><a class="button gold-button" href="#expedition">Начать экспедицию</a><a class="button glass-button" href="#reservoir">Прогноз коллектора</a><a class="button glass-button" href="#map-title">К карте</a><a class="button glass-button" href="#atlas/ahramat/trace">Нил и Сахара</a></div>
+      </div>
+      <a class="hero-credit" href="https://science.nasa.gov/earth/earth-observatory/meanders-of-the-irrawaddy-river-153454/" target="_blank" rel="noopener">Река Иравади · NASA</a>
+    </header>
+    <div class="workspace">
+      <aside class="panel catalog" aria-labelledby="catalog-title">
+        <details id="catalog-fold" open>
+          <summary class="catalog-summary"><span id="catalog-title">Каталог</span><output id="result-count" aria-live="polite"></output></summary>
+          <div class="catalog-controls">
+          <label class="sr-only" for="query">Поиск по объектам</label>
+          <input id="query" type="search" placeholder="Название, регион или метод">
+          <label class="sr-only" for="interval">Геологический интервал</label>
+          <select id="interval"></select>
+          <div class="era-filter" id="era-filter" aria-label="Время"></div>
+          <div class="catalog-selection">
+            <button class="chip" id="only-saved" type="button" aria-pressed="false">Только подборка <span id="saved-count">0</span></button>
+            <a href="#compare/saved" id="open-selection" hidden>Сравнить</a>
+          </div>
+        </div>
+        <ul class="results" id="results" aria-label="Объекты"></ul>
+        </details>
+      </aside>
+      <div class="atlas-content">
+        <div id="study-home">
+        <article id="study" class="panel study" aria-labelledby="study-name">
+          <div id="study-header" aria-live="polite"></div>
+          <div class="view-grid">
+            <div class="viewer">
+              <div class="view-toolbar">
+                <div class="mode-group" id="view-mode" aria-label="Режим просмотра"></div>
+                <div class="mode-group" id="sediment-mode" aria-label="Состояние отложений"></div>
+              </div>
+              <div id="model-area">
+                <div class="scene" id="scene" data-view="volume">
+                  <canvas id="diagram" tabindex="0" aria-label="Учебная модель руслового тела"></canvas>
+                  <div class="scene-meta"><span class="scene-indicator" aria-hidden="true"></span><span id="scene-phase"></span></div>
+                  <button class="button light sweep-button" id="sweep" type="button" aria-pressed="false">Провести разрез</button>
+                  <div class="inset" id="inset" aria-label="Двумерное сечение модели">
+                    <button class="inset-trigger" id="open-section" type="button" aria-label="Открыть поперечный разрез">Разрез А–А′ <span aria-hidden="true">↗</span></button>
+                    <canvas id="inset-profile" aria-hidden="true"></canvas>
+                  </div>
+                </div>
+                <div class="model-controls">
+                  <label for="slice">Положение разреза <input id="slice" type="range" min="12" max="94" step="1" value="71"><output id="slice-label"></output></label>
+                  <label for="angle" id="angle-group">Поворот <input id="angle" type="range" min="-180" max="180" value="25"></label>
+                  <button class="button light" id="default-view" type="button">Исходный вид</button>
+                  <button class="button light snapshot-action" id="model-png" type="button">Скачать PNG</button>
+                </div>
+                <div class="legend" id="legend" aria-label="Условные обозначения"></div>
+                <p id="model-note" class="model-note"></p>
+              </div>
+              <div id="figures" class="figures" hidden></div>
+              <section id="survey-view" class="survey-view" aria-labelledby="survey-title" hidden>
+                <div class="survey-head"><h3 id="survey-title">Трасса по публикации</h3>
+                  <button id="survey-png" type="button" class="button light">Скачать PNG</button>
+                </div>
+                <canvas id="survey-canvas" role="img" aria-label="Слои трассы и локальная сетка расстояний"></canvas>
+                <div id="survey-layers" class="survey-layers" role="group" aria-label="Слои трассы"></div>
+                <p id="survey-takeaway" class="survey-takeaway"></p>
+                <p id="survey-method" class="model-note"></p>
+                <div class="survey-links">
+                  <a id="survey-source" target="_blank" rel="noopener">Рисунок из статьи</a>
+                  <a id="survey-other"></a>
+                </div>
+              </section>
+            </div>
+            <div id="record" class="record"></div>
+          </div>
+        </article>
+        </div>
+        <p class="panel empty-state" id="empty-state" hidden>Измените запрос или выберите другой геологический интервал.</p>
+      </div>
+    </div>
+    <section class="panel geo map-panel" aria-labelledby="map-title">
+      <div class="map-heading">
+        <h2 id="map-title" tabindex="-1">Карта объектов</h2>
+        <label class="map-region">Регион <select id="map-region"></select></label>
+      </div>
+      <div class="map-layout">
+        <div class="map-main">
+          <div class="map-stage" id="map-stage" tabindex="0" role="region" aria-label="Карта палеорусел" aria-describedby="map-help">
+            <canvas id="map-land" aria-hidden="true"></canvas>
+            <div id="map-pins" role="group" aria-label="Объекты в кадре"></div>
+          </div>
+          <div class="map-toolbar">
+            <div class="map-zoom" role="group" aria-label="Управление масштабом">
+              <button id="map-out" class="button light" type="button" aria-label="Уменьшить карту" title="Уменьшить карту">−</button>
+              <output id="map-scale" aria-label="Масштаб карты">1×</output>
+              <button id="map-in" class="button light" type="button" aria-label="Приблизить карту" title="Приблизить карту">+</button>
+              <button id="map-reset" class="button light" type="button">Весь мир</button>
+            </div>
+            <p id="map-count" aria-live="polite"></p>
+          </div>
+          <p id="map-help" class="small map-help">Перетащите карту или используйте стрелки. Для масштаба подойдут кнопки + и −, Ctrl с колесом или жест двумя пальцами.</p>
+        </div>
+        <aside class="map-inspector" aria-label="Данные на карте">
+          <div id="map-preview" aria-live="polite"></div>
+          <div id="cluster" class="map-cluster" hidden aria-label="Объекты в районе"></div>
+        </aside>
+      </div>
+      <div class="geo-footer">
+        <p>Точки показывают современные районы исследований. Границы обобщены.</p>
+        <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noopener">Natural Earth</a>
+      </div>
+      <details class="age-details" id="age-details">
+        <summary>Геологическая шкала</summary>
+        <div id="age-rulers" aria-label="Шкала в миллионах лет до настоящего времени"></div>
+        <p class="small">Числа в млн лет назад. Точка отмечает выбранный объект.</p>
+      </details>
+    </section>
+  </section>
+  <section data-page="types" class="subpage type-page" hidden aria-label="Типы русел и дельт" id="type-page"></section>
+  <section data-page="reservoir" class="subpage reservoir" hidden aria-labelledby="reservoir-title">
+    <header class="field-header reservoir-header">
+      <div><h2 id="reservoir-title">Коллекторы и нефтегазоносность</h2>
+        <p>Сопоставьте геометрию палеорусел, фильтрационно-ёмкостные свойства и свидетельства насыщения.</p></div>
+    </header>
+    <nav class="reservoir-nav" aria-label="Инструменты прогноза">
+      <a class="chip" href="#reservoir" id="reservoir-analogs-link">Паспорта аналогов</a>
+      <a class="chip" href="#reservoir/samara" id="reservoir-samara-link">Скважины · Б₂ Самарской области</a>
+      <a class="chip" href="#reservoir/project" id="reservoir-project-link">Оценить участок</a>
+    </nav>
+    <div class="reservoir-layout" id="reservoir-analogs">
+      <aside class="panel reservoir-index" aria-labelledby="analog-label">
+        <div class="heading-line"><h3 id="analog-label">Аналоги</h3><output id="analog-count" aria-live="polite"></output></div>
+        <div id="analog-regions" role="group" aria-label="Регион аналогов"></div>
+        <label class="sr-only" for="analog-search">Поиск по аналогам</label>
+        <input id="analog-search" type="search" placeholder="Месторождение, бассейн, пласт">
+        <label class="sr-only" for="analog-task">Что нужно обосновать</label><select id="analog-task"></select>
+        <ul id="analog-list" aria-label="Найденные аналоги"></ul>
+      </aside>
+      <div id="analog-details"></div>
+    </div>
+    <div id="reservoir-samara" hidden></div>
+    <div id="reservoir-project" class="panel project-sheet" hidden>
+      <div class="project-head">
+        <div>
+          <h3>Рабочий паспорт участка</h3>
+          <p>Зафиксируйте данные по каждому элементу. Результат показывает, что обосновано и где остаются пробелы.</p>
+        </div>
+        <button class="button" type="button" id="project-download">Скачать паспорт JSON</button>
+      </div>
+      <label class="project-name">Площадь и пласт <input id="project-name" type="text" maxlength="160" placeholder="Название участка и целевой горизонт"></label>
+      <div id="project-checks"></div>
+      <div class="project-results" id="project-results" aria-live="polite"></div>
+      <details class="interval-panel">
+        <summary>Расчёт эффективной мощности по интервалам</summary>
+        <form id="interval-screen">
+          <label for="interval-rows">Интервалы скважины</label>
+          <p id="interval-help" class="small">Вставьте строки с четырьмя или пятью колонками. Порядок колонок — кровля и подошва по TVD в метрах, пористость в %, проницаемость в мД, водонасыщенность Sw в % при наличии. Колонки через табуляцию.</p>
+          <textarea id="interval-rows" rows="4" spellcheck="false" aria-describedby="interval-help"></textarea>
+          <div class="interval-cutoffs">
+            <label>Мин. пористость, % <input id="cutoff-porosity" type="number" min="0" max="100" step="any" required></label>
+            <label>Мин. проницаемость, мД <input id="cutoff-perm" type="number" min="0" step="any" required></label>
+            <label>Макс. Sw, % <input id="cutoff-sw" type="number" min="0" max="100" step="any"></label>
+          </div>
+          <button type="submit" class="button">Рассчитать</button>
+          <p class="small" id="interval-message" role="status"></p>
+          <dl id="interval-result" aria-live="polite"></dl>
+          <p class="small">Сумма относится к введённым вертикальным интервалам. Характер флюида уточняют по данным насыщения и испытаний.</p>
+        </form>
+      </details>
+      <p id="project-storage" class="small">Записи сохраняются в этом браузере.</p>
+      <p class="small"><a href="https://pubs.usgs.gov/bul/1870/report.pdf#page=8" target="_blank" rel="noopener">Методика нефтегазовой системы · USGS</a></p>
+    </div>
+  </section>
+  <section data-page="expedition" class="expedition" hidden aria-labelledby="expedition-title">
+    <header class="story">
+      <div class="story-head">
+        <div>
+          <p id="story-progress" class="story-progress"></p>
+          <h2 id="expedition-title" tabindex="-1"></h2>
+          <p id="story-description" class="story-description"></p>
+        </div>
+        <div class="story-actions">
+          <button class="button story-outline" id="fullscreen" type="button">На весь экран</button>
+          <a href="#atlas" class="button story-outline">В атлас</a>
+        </div>
+      </div>
+      <nav class="story-stops" id="story-stops" aria-label="Маршрут экспедиции"></nav>
+      <div class="story-bottom">
+        <button class="button story-outline" id="story-prev" type="button">Назад</button>
+        <button class="button gold-button" id="story-next" type="button">Дальше</button>
+      </div>
+    </header>
+    <div id="expedition-slot"></div>
+    <p class="sr-only" role="status" id="fullscreen-status"></p>
+  </section>
+  <section data-page="compare" class="subpage" hidden aria-labelledby="compare-title">
+    <header class="page-heading"><h2 id="compare-title">Сравнение измерений</h2><p>Выберите величину, чтобы увидеть опубликованные диапазоны и одиночные оценки.</p></header>
+    <div class="compare-scopes" role="group" aria-label="Объекты для сравнения">
+      <button class="chip" type="button" id="compare-all" aria-pressed="true">Весь каталог</button>
+      <button class="chip" type="button" id="compare-saved" aria-pressed="false">Моя подборка <span id="compare-saved-count">0</span></button>
+    </div>
+    <section class="panel selection-panel" id="selection-panel" aria-labelledby="selection-title" hidden>
+      <div class="selection-head">
+        <h3 id="selection-title">Моя подборка</h3>
+        <div class="selection-files">
+          <a href="#map-title/saved" class="button light" id="selection-map" hidden>Карта подборки</a>
+          <button type="button" class="button light" id="selection-import">Загрузить JSON</button>
+          <button type="button" class="button light" id="selection-export">Скачать JSON</button>
+          <input id="selection-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <ul id="selection-list" aria-label="Выбранные объекты"></ul>
+      <div class="selection-add">
+        <label for="selection-choice">Добавить объект</label>
+        <select id="selection-choice"></select>
+        <button type="button" class="button" id="selection-add">Добавить</button>
+      </div>
+      <p id="selection-status" class="small" role="status"></p>
+    </section>
+    <div class="panel comparison">
+      <div class="compare-control"><label for="metric-choice">Величина</label><select id="metric-choice"></select></div>
+      <div id="metric-summary" aria-live="polite"></div>
+      <div id="metric-chart"></div>
+      <p class="model-note" id="metric-note">Стрелка показывает, что в источнике опубликована только одна граница. Средние, диапазоны и предельные оценки подписаны отдельно.</p>
+    </div>
+    <div class="panel compare-uvat">
+      <h3>Пласты Кальчинского месторождения</h3>
+      <p>Для сравнения внутри одной площади доступны Ю₄ и Ю₃. Диапазоны эффективной толщины пересекаются. Карты и разрезы позволяют проверить, как толщина меняется по площади.</p>
+      <p><a id="uvat-source" target="_blank" rel="noopener">Разрез и карты Ю₄ и Ю₃</a></p>
+    </div>
+  </section>
+  <section data-page="field" hidden aria-labelledby="field-title">
+    <header class="field-header">
+      <div>
+        <p class="field-location">Бенгальская дельта · Бангладеш</p>
+        <h2 id="field-title">Ганг под поверхностью</h2>
+        <p>Сравните профили рек и проверьте, что показали скважины на месте древнего русла.</p>
+      </div>
+      <div class="field-head-actions">
+        <a id="field-article" class="button field-outline" target="_blank" rel="noopener">Открыть статью</a>
+        <button id="field-download" class="button gold-button" type="button">Скачать данные Ганга</button>
+      </div>
+    </header>
+    <div class="field-modes" role="group" aria-label="Представление данных исследования">
+      <button class="chip" type="button" data-field-view="profiles" aria-pressed="true">2D-профили</button>
+      <button class="chip" type="button" data-field-view="wells" aria-pressed="false">Скважины и пробы</button>
+      <button class="chip" type="button" data-field-view="volume" aria-pressed="false">3D по профилю</button>
+    </div>
+    <div class="field-layout">
+      <div class="panel field-main">
+        <div class="field-visual-top">
+          <h3 id="field-view-title">Поперечные профили</h3>
+          <label id="field-overlay-label"><input id="field-overlay" type="checkbox" checked> Наложить профили</label>
+          <label id="field-site-label" hidden>Площадка <select id="field-site"></select></label>
+        </div>
+        <div class="field-canvas-frame" id="field-canvas-frame" data-field-mode="profiles">
+          <canvas id="field-canvas" role="img" aria-label="Оцифрованные профили трёх русел на общей шкале"></canvas>
+        </div>
+        <div class="field-interaction" id="field-profile-controls">
+          <label>Расстояние по профилю <input id="field-distance" type="range" min="0" max="1900" step="10" value="1460"></label>
+          <output id="field-profile-reading" aria-live="polite"></output>
+        </div>
+        <div class="field-interaction" id="field-well-controls" hidden>
+          <label>Выбранная точка <select id="field-well"></select></label>
+        </div>
+        <div class="field-interaction" id="field-volume-controls" hidden>
+          <label>Поворот <input id="field-angle" type="range" min="-180" max="180" step="1" value="27"></label>
+          <label>Длина экструзии <input id="field-length" type="range" min="100" max="1200" step="50" value="650"> <output id="field-length-value">650 м</output></label>
+          <button id="field-reset" class="button light" type="button">Исходный вид</button>
+        </div>
+        <div class="field-capture">
+          <p id="field-view-note" class="model-note"></p>
+          <button class="button light snapshot-action" id="field-png" type="button">Скачать PNG</button>
+        </div>
+      </div>
+      <aside class="panel field-evidence" id="field-profile-aside">
+        <h3>Площади сечений из статьи</h3>
+        <div id="field-profile-buttons" class="field-profile-buttons" role="group" aria-label="Выбор русла"></div>
+        <p class="model-note">Числа приведены авторами статьи. Кривые получены оцифровкой рисунка 2c.</p>
+      </aside>
+      <aside class="panel field-evidence" id="field-well-aside" hidden>
+        <h3>Данные выбранной точки</h3>
+        <div id="field-well-detail" aria-live="polite"></div>
+      </aside>
+    </div>
+    <details class="panel field-provenance">
+      <summary>Рисунок из статьи и метод оцифровки</summary>
+      <div class="field-source-grid">
+        <div>
+          <p id="field-method"></p>
+          <p>Координаты, глубины точек и датировки взяты из трёх таблиц приложения к статье. OSL — оптически стимулированная люминесценция. Возраст указан относительно 2020 года, как в таблице авторов.</p>
+          <p><a id="field-supplement" target="_blank" rel="noopener">Таблицы авторов</a> · <a id="field-figure-link" target="_blank" rel="noopener">Рисунок 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+        </div>
+        <figure>
+          <button id="field-source-image" type="button" class="figure-thumb" aria-label="Увеличить опубликованный рисунок 2"><img id="field-figure" alt="Скважинный разрез и сравнительные профили из рисунка 2"></button>
+          <figcaption>Chamberlain и др., 2024. Рисунок 2.</figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+  <section data-page="method" class="subpage" hidden aria-labelledby="method-title">
+    <header class="page-heading"><h2 id="method-title">Как читать атлас</h2><p>Каталог объединяет опубликованные примеры речных отложений и оставленных русел.</p></header>
+    <div class="method-grid">
+      <article class="panel method"><h3>Охват каталога</h3><p id="scope"></p><p>Особенно неполна летопись докембрия. Пустые интервалы в подборке отражают текущий охват работы. Геометрию по районам можно расширять по мере извлечения данных из новых публикаций.</p></article>
+      <article class="panel method"><h3>Геологический возраст</h3><p>Карточка показывает, откуда взят возраст. Для широких интервалов, например для позднего девона, отображаются границы геологического подразделения.</p><p><a id="ics-source" target="_blank" rel="noopener">Международная шкала ICS v2026/06</a></p></article>
+      <article class="panel method"><h3>2D и 3D</h3><p>Один и тот же разрез можно перемещать на плане и в 3D. Форму модели задаёт тип русла. Для Дацина, Ганга и Ахрамата масштаб основан на опубликованных размерах, а траектория и внутренняя геометрия схематичны. У Ахрамата и Таманрассета есть отдельные локальные схемы, оцифрованные по рисункам исследований.</p></article>
+      <article class="panel method"><h3>Сопоставимость данных</h3><p>Ширина русла, ширина пояса миграции и ширина песчаного тела отвечают на разные вопросы. Керн, обнажения и сейсмика дают разные уровни детализации. У чисел в каталоге указаны вид оценки и место в источнике.</p></article>
+    </div>
+  </section>
+</main>
+<dialog id="figure-dialog" class="figure-dialog" aria-labelledby="enlarged-caption">
+  <div class="dialog-head">
+    <p id="enlarged-caption"></p>
+    <button id="close-figure" class="button light" type="button">Закрыть</button>
+  </div>
+  <img id="enlarged-figure" alt="">
+</dialog>
+<dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title">
+  <form method="dialog">
+    <div class="dialog-head">
+      <h2 id="share-title">Ссылка на карточку</h2>
+      <button class="button light" type="submit">Закрыть</button>
+    </div>
+    <p class="small">Ссылка открывает этот HTML-файл на выбранном объекте и сохраняет положение разреза и настройки вида.</p>
+    <label for="share-url" class="sr-only">Адрес карточки</label>
+    <input type="text" id="share-url" readonly spellcheck="false">
+    <div class="share-actions">
+      <button class="button" id="copy-share" type="button">Копировать ссылку</button>
+      <p class="small" id="share-status" role="status"></p>
+    </div>
+  </form>
+</dialog>
+<p class="sr-only" id="atlas-status" role="status"></p>
+<footer class="foot"><span>Палеорусла Земли</span><a href="#method">О данных и моделях</a></footer>
+<noscript>Включите JavaScript, чтобы открыть интерактивный атлас.</noscript>
+<script id="catalog-data" type="application/json">
+/* DATA */
+</script>
+<script>
+/* FIGURES */
+/* GEOLOGY */
+/* MAP_DATA */
+/* MAP_CODE */
+/* TYPE_DATA */
+/* TYPE_CODE */
+/* SURVEY_CODE */
+/* RESERVOIR_CODE */
+/* SAMARA_DATA */
+/* SAMARA_CODE */
+/* EXPORT_CODE */
+/* COLLECTION_CODE */
+/* APP */
+/* FIELD_DATA */
+/* FIELD_CODE */
+</script>
+</body>
+</html>

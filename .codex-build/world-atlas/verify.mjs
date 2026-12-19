@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
+import {pathToFileURL,fileURLToPath} from 'node:url';
+import {chromium} from 'playwright';
+
+const build=path.dirname(fileURLToPath(import.meta.url));
+const root=path.resolve(build,'../..');
+const output=path.join(root,'Приложение','Мировой атлас');
+const file=pathToFileURL(path.join(output,'Палеорусла Земли.html')).href;
+const original=JSON.parse(await readFile(path.join(output,'Каталог палеорусел.json'),'utf8'));
+const errors=[];
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+const hook=page=>{
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('request',request=>{if(/^https?:/.test(request.url())) errors.push(request.url());});
+};
+try {
+  const desktop=await browser.newPage({viewport:{width:1440,height:1000},offline:true});
+  hook(desktop);
+  await desktop.goto(file);
+  const result=desktop.locator('#results .result');
+  const title=desktop.locator('#study-name');
+  const search=desktop.getByRole('searchbox');
+  const canvas=desktop.locator('#diagram');
+  const timeframe=desktop.locator('#interval');
+  const scene=()=>canvas.evaluate(async element=>{
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    return element.toDataURL();
+  });
+  assert.equal(await result.count(),original.cases.length);
+  assert.equal(await title.innerText(),'Дацин');
+  const a=await scene();
+  assert.ok(a.length>8000);
+  await desktop.screenshot({path:path.join(build,'desktop.png'),fullPage:true});
+  assert.ok(await desktop.locator('.map-pin').count()>8);
+  await desktop.getByText('Геологическая шкала',{exact:true}).click();
+  await desktop.getByRole('button',{name:'Период на шкале: Архей',exact:true}).click();
+  assert.equal(await result.count(),1); assert.equal(await title.innerText(),'Мудис');
+  await desktop.getByRole('button',{name:'Период на шкале: Фанерозой',exact:true}).click();
+  assert.equal(await result.count(),original.cases.filter(item=>item.era!=='Докембрий').length);
+  await desktop.locator('#interval').selectOption('');
+  await desktop.screenshot({path:path.join(build,'timeline.png'),fullPage:true});
+  await desktop.getByRole('button',{name:'Палеозой',exact:true}).click();
+  assert.equal(await result.count(),original.cases.filter(item=>item.era==='Палеозой').length);
+  await timeframe.selectOption('ордовик');
+  assert.equal(await result.count(),1);
+  assert.equal(await title.innerText(),'Потсдам');
+  await desktop.getByRole('button',{name:'Все эпохи',exact:true}).click();
+  await timeframe.selectOption('');
+  await search.fill('Бангладеш');
+  assert.equal(await result.count(),1);
+  assert.equal(await title.innerText(),'Палеорусло Ганга');
+  await desktop.getByRole('button',{name:'На карте: Палеорусло Ганга'}).click();
+  assert.equal(await title.innerText(),'Палеорусло Ганга');
+  await desktop.getByRole('button',{name:'Рисунки статьи'}).click();
+  assert.equal(await desktop.locator('#figures img').evaluateAll(imgs=>imgs.filter(i=>i.complete&&i.naturalWidth>100).length),2);
+  await desktop.locator('#study').scrollIntoViewIfNeeded();
+  await desktop.screenshot({path:path.join(build,'figures.png'),fullPage:true});
+  await desktop.getByRole('button',{name:'Разрез',exact:true}).click();
+  const section=await scene();
+  await desktop.locator('#slice').press('ArrowLeft');
+  assert.notEqual(await scene(),section);
+  await desktop.getByRole('button',{name:'Под покровом',exact:true}).click();
+  await desktop.getByRole('button',{name:'3D-модель',exact:true}).click();
+  const beforeRotate=await scene();
+  await canvas.press('ArrowRight');
+  assert.notEqual(await scene(),beforeRotate);
+  await desktop.getByRole('button',{name:'Исходный вид'}).click();
+  assert.equal(await desktop.locator('#angle').inputValue(),'25');
+  await desktop.locator('#study').scrollIntoViewIfNeeded();
+  await desktop.screenshot({path:path.join(build,'model.png')});
+  await search.fill('Стор');
+  assert.equal(await title.innerText(),'Стор');
+  assert.equal(await desktop.getByRole('button',{name:'Рисунки статьи'}).isVisible(),false);
+  await search.fill('невозможный запрос');
+  assert.equal(await result.count(),0);
+  assert.ok(await desktop.locator('#empty-state').isVisible());
+  await desktop.getByRole('link',{name:'Сравнение',exact:true}).click();
+  const widthCount=original.cases.flatMap(item=>item.metrics).filter(metric=>metric.kind==='channel-width').length;
+  assert.equal(await desktop.locator('.metric-row').count(),widthCount);
+  await desktop.locator('#metric-choice').selectOption('effective-thickness');
+  assert.equal(await desktop.locator('.metric-row').count(),original.cases.flatMap(item=>item.metrics)
+    .filter(metric=>metric.kind==='effective-thickness').length);
+  assert.match(await desktop.locator('#metric-chart').innerText(),/0,8–9,6 м/);
+  await desktop.screenshot({path:path.join(build,'comparison.png'),fullPage:true});
+  await desktop.locator('.metric-row > div:first-child a').first().click();
+  assert.equal(await title.innerText(),'Кальчинское');
+  const download=desktop.waitForEvent('download');
+  await desktop.getByRole('button',{name:'Скачать каталог'}).click();
+  const exportPath=await (await download).path();
+  const exported=JSON.parse(await readFile(exportPath,'utf8'));
+  assert.deepEqual(exported,original);
+  const allCases=await desktop.evaluate(()=>JSON.parse(document.querySelector('#catalog-data').textContent).cases.map(x=>({id:x.id,name:x.name})));
+  for (const item of allCases) {
+    await desktop.locator('#results button[data-id='+item.id+']').click();
+    assert.equal(await title.innerText(),item.name);
+    assert.ok((await scene()).length>6500);
+  }
+
+  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,offline:true});
+  hook(mobile);
+  await mobile.goto(file);
+  const fits=()=>mobile.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth);
+  assert.ok(await fits(),'mobile atlas overflow');
+  await mobile.screenshot({path:path.join(build,'mobile.png'),fullPage:true});
+  await mobile.getByRole('button',{name:'3D-модель',exact:true}).tap();
+  assert.ok(await fits(),'mobile model overflow');
+  await mobile.getByRole('link',{name:'Сравнение',exact:true}).tap();
+  assert.ok(await fits(),'mobile comparison overflow');
+  await mobile.getByRole('link',{name:'Методика',exact:true}).tap();
+  assert.ok(await fits(),'mobile method overflow');
+  assert.deepEqual(errors,[]);
+  console.log('Verified all catalog records, filtering, map, published figures, 2D and 3D, ranges, export parity, mobile and offline.');
+} finally {
+  await browser.close();
+}
